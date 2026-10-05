@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato | Acessibilidade em Foco</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">AF</span><span>Acessibilidade<br>em Foco</span></a>
+
+    <nav aria-label="Navegação principal">
+      <a href="sobre.html">Sobre</a>
+      <a href="barreiras.html">Barreiras</a>
+      <a href="recursos.html">Recursos</a>
+      <a href="contato.html" aria-current="page">Contato</a>
+    </nav>
+
+    <a class="header-cta" href="recursos.html#painel">Painel acessível ↗</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero contato-hero">
+      <div class="page-hero-text">
+        <p class="eyebrow">04 / CONVERSAR</p>
+        <h1>Sua experiência também ensina.</h1>
+        <p>Conte o que tornou um site mais fácil ou mais difícil de usar. Sua mensagem será armazenada no banco de dados do projeto.</p>
+      </div>
+
+      <img src="assets/img/pessoa-visao.svg" alt="Pessoa usando um computador com texto ampliado">
+    </section>
+
+    <section class="contact section-wrap" id="formulario">
+      <div class="contact-copy">
+        <p class="section-label">ENVIE UMA MENSAGEM</p>
+        <h2>O que funciona para você?</h2>
+        <p>O formulário envia os dados para o PHP, que os salva na tabela mensagens do MySQL.</p>
+        <div class="data-flow">
+          <span>FORMULÁRIO</span>
+          <b>→</b>
+          <span>PHP</span>
+          <b>→</b>
+          <span>MYSQL</span>
+        </div>
+      </div>
+
+      <form class="contact-form" action="salvar.php" method="post">
+        <p class="form-message" id="form-message" role="status" hidden></p>
+
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" maxlength="2000" required></textarea>
+
+        <button class="button button-dark" type="submit">Enviar mensagem</button>
+        <p class="form-hint">Os campos são obrigatórios. Seus dados não são exibidos publicamente.</p>
+      </form>
+    </section>
+
+    <section class="database-note section-wrap">
+      <img src="assets/img/banco-dados.svg" alt="Ilustração de dados entrando em uma tabela">
+      <div>
+        <h2>Onde os dados ficam?</h2>
+        <p>O MySQL Workbench permite abrir o banco acessibilidade_web e consultar as mensagens salvas na tabela mensagens.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html"><span class="brand-mark">AF</span><span>Acessibilidade<br>em Foco</span></a>
+    <p>Projeto educativo · Acessibilidade digital na prática</p>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

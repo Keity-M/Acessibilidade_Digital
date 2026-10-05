@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barreiras na web | Acessibilidade em Foco</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <a class="marca" href="index.html"><span class="marca-simbolo">AF</span><span>Acessibilidade<br>em Foco</span></a>
+
+    <nav aria-label="Navegação principal">
+      <a href="sobre.html">Sobre</a>
+      <a href="barreiras.html" aria-current="page">Barreiras</a>
+      <a href="recursos.html">Recursos</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <button class="botao-cabecalho abrir-painel" type="button" aria-haspopup="dialog" aria-controls="accessibility-panel">Painel acessível ↗</button>
+  </header>
+
+  <div class="modal-acessibilidade" id="accessibility-panel" hidden aria-hidden="true">
+    <div class="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="painel-acessibilidade-titulo">
+      <div class="cabecalho-modal">
+        <div>
+          <p class="rotulo-secao">PAINEL DE ACESSIBILIDADE</p>
+          <h2 id="painel-acessibilidade-titulo">Ajuste sua leitura</h2>
+        </div>
+        <button class="fechar-modal" type="button" aria-label="Fechar painel">✕</button>
+      </div>
+
+      <button class="botao-reset" type="button" data-action="reset">Restaurar padrão</button>
+
+      <div class="grade-ferramentas" aria-label="Recursos de acessibilidade">
+        <button class="botao-ferramenta" type="button" data-action="font-up" aria-label="Aumentar tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A+</span>
+          <span>Aumentar texto</span>
+          <small>Mais espaço para ler</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="font-down" aria-label="Diminuir tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A−</span>
+          <span>Diminuir texto</span>
+          <small>Reduzir a ampliação</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="contrast" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◐</span>
+          <span>Alto contraste</span>
+          <small>Separar texto e fundo</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="spacing" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">↕</span>
+          <span>Espaçar linhas</span>
+          <small>Dar respiro ao texto</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="guide" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">━</span>
+          <span>Guia de leitura</span>
+          <small>Acompanhar uma linha</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="cursor" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">➤</span>
+          <span>Cursor ampliado</span>
+          <small>Localizar o ponteiro</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="read" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◉</span>
+          <span>Ler página</span>
+          <small>Ouvir em português</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero-pagina hero-barreiras">
+      <div class="texto-hero">
+        <p class="destaque">02 / IDENTIFICAR</p>
+        <h1>Quando o visual vira obstáculo.</h1>
+        <p>Veja alguns exemplos de escolhas comuns que podem dificultar a leitura e a navegação para pessoas com baixa visão.</p>
+      </div>
+
+      <img src="assets/img/contraste.svg" alt="Exemplo visual que compara dois níveis de contraste">
+    </section>
+
+    <section class="secao-conteudo secao-caixa">
+      <div class="cabecalho-secao">
+        <p class="rotulo-secao">QUAIS BARREIRAS PODEM EXISTIR?</p>
+        <h2>Alguns problemas comuns em sites.</h2>
+      </div>
+
+      <div class="grade-informacoes">
+        <article class="cartao-info">
+          <h3>Leitura e escala</h3>
+          <p>Textos muito pequenos, com pouca altura de linha ou que quebram ao aumentar a tela podem impedir a compreensão da mensagem.</p>
+        </article>
+
+        <article class="cartao-info">
+          <h3>Contraste e clareza</h3>
+          <p>Se o texto não se diferencia do fundo, mesmo a informação certa pode ficar invisível para quem tem baixa visão ou sensibilidade à luz.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lista-barreiras secao-caixa">
+      <article class="cartao-barreira">
+        <img src="assets/img/leitura.svg" alt="Texto pequeno ao lado de texto ampliado">
+        <div>
+          <p class="rotulo-secao">01 / LEITURA</p>
+          <h2>Texto sem escala</h2>
+          <p>Fontes pequenas e páginas que quebram quando ampliadas podem dificultar a leitura e esconder partes do conteúdo.</p>
+        </div>
+      </article>
+
+      <article class="cartao-barreira">
+        <img src="assets/img/contraste.svg" alt="Comparação de texto com contraste baixo e alto">
+        <div>
+          <p class="rotulo-secao">02 / CONTRASTE</p>
+          <h2>Texto difícil de distinguir</h2>
+          <p>Texto claro sobre um fundo claro pode quase desaparecer. Cor e tamanho precisam facilitar a identificação das informações.</p>
+        </div>
+      </article>
+
+      <article class="cartao-barreira">
+        <img src="assets/img/navegacao.svg" alt="Lupa destacando um link sublinhado em uma página">
+        <div>
+          <p class="rotulo-secao">03 / NAVEGAÇÃO</p>
+          <h2>Links escondidos</h2>
+          <p>Quando um link só muda de cor, pode ser difícil encontrá-lo. Sublinhado e foco visível também ajudam.</p>
+        </div>
+      </article>
+
+      <article class="cartao-barreira">
+        <img src="assets/img/teclado-foco.svg" alt="Tecla Tab levando o foco até um botão destacado">
+        <div>
+          <p class="rotulo-secao">04 / ORIENTAÇÃO</p>
+          <h2>Foco que não aparece</h2>
+          <p>Um contorno visível mostra qual botão ou link está selecionado durante a navegação pelo teclado.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="secao-conteudo secao-caixa">
+      <div class="cabecalho-secao">
+        <p class="rotulo-secao">EXEMPLOS DE ANTES E DEPOIS</p>
+        <h2>Uma decisão de projeto pode melhorar ou piorar a leitura.</h2>
+      </div>
+
+      <div class="grade-antes-depois">
+        <article class="cartao-comparacao negativo">
+          <h3>Antes</h3>
+          <ul class="lista-check">
+            <li>Fonte pequena e sem zoom.</li>
+            <li>Texto em cinza claro sobre fundo claro.</li>
+            <li>Links só com cor, sem destaque.</li>
+            <li>Sem indicação clara do foco ao navegar.</li>
+          </ul>
+        </article>
+
+        <article class="cartao-comparacao positivo">
+          <h3>Depois</h3>
+          <ul class="lista-check">
+            <li>Fonte legível e ajustável.</li>
+            <li>Contraste alto e boa separação visual.</li>
+            <li>Links com sublinhado e destaque consistente.</li>
+            <li>Foco visível e navegação mais segura.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="marca" href="index.html"><span class="marca-simbolo">AF</span><span>Acessibilidade<br>em Foco</span></a>
+    <p>Projeto educativo · Acessibilidade digital na prática</p>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

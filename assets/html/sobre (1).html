@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre baixa visão | Acessibilidade em Foco</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/script.js" defer></script>
+</head>
+
+<body>
+  <a class="link-pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <a class="marca" href="index.html"><span class="marca-simbolo">AF</span><span>Acessibilidade<br>em Foco</span></a>
+
+    <nav aria-label="Navegação principal">
+      <a href="sobre.html" aria-current="page">Sobre</a>
+      <a href="barreiras.html">Barreiras</a>
+      <a href="recursos.html">Recursos</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+
+    <button class="botao-cabecalho abrir-painel" type="button" aria-haspopup="dialog" aria-controls="accessibility-panel">Painel acessível ↗</button>
+  </header>
+
+  <div class="modal-acessibilidade" id="accessibility-panel" hidden aria-hidden="true">
+    <div class="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="painel-acessibilidade-titulo">
+      <div class="cabecalho-modal">
+        <div>
+          <p class="rotulo-secao">PAINEL DE ACESSIBILIDADE</p>
+          <h2 id="painel-acessibilidade-titulo">Ajuste sua leitura</h2>
+        </div>
+        <button class="fechar-modal" type="button" aria-label="Fechar painel">✕</button>
+      </div>
+
+      <button class="botao-reset" type="button" data-action="reset">Restaurar padrão</button>
+
+      <div class="grade-ferramentas" aria-label="Recursos de acessibilidade">
+        <button class="botao-ferramenta" type="button" data-action="font-up" aria-label="Aumentar tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A+</span>
+          <span>Aumentar texto</span>
+          <small>Mais espaço para ler</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="font-down" aria-label="Diminuir tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A−</span>
+          <span>Diminuir texto</span>
+          <small>Reduzir a ampliação</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="contrast" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◐</span>
+          <span>Alto contraste</span>
+          <small>Separar texto e fundo</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="spacing" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">↕</span>
+          <span>Espaçar linhas</span>
+          <small>Dar respiro ao texto</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="guide" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">━</span>
+          <span>Guia de leitura</span>
+          <small>Acompanhar uma linha</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="cursor" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">➤</span>
+          <span>Cursor ampliado</span>
+          <small>Localizar o ponteiro</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="read" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◉</span>
+          <span>Ler página</span>
+          <small>Ouvir em português</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero-pagina hero-sobre">
+      <div class="texto-hero">
+        <p class="destaque">01 / CONHECER</p>
+        <h1>Baixa visão não é igual para todo mundo.</h1>
+        <p>Cada pessoa percebe o mundo de um jeito. Um site acessível oferece caminhos diferentes para encontrar e compreender o mesmo conteúdo.</p>
+      </div>
+
+      <img src="assets/img/pessoa-visao.svg" alt="Pessoa observando uma tela com uma lupa e letras grandes">
+    </section>
+
+    <section class="secao-conteudo secao-caixa">
+      <div class="cabecalho-secao">
+        <p class="rotulo-secao">O QUE É BAIXA VISÃO?</p>
+        <h2>Uma experiência visual diversa.</h2>
+      </div>
+
+      <div class="conteudo-duas-colunas">
+        <p>Baixa visão é uma condição visual que não é totalmente corrigida por óculos, lentes ou tratamentos. Pode afetar a nitidez, o contraste, o campo de visão, a percepção de cores ou a sensibilidade à luz.</p>
+
+        <p>Algumas pessoas precisam ampliar textos. Outras preferem mais contraste, menos brilho ou mais espaço entre linhas. Por isso, não existe um ajuste único que atenda a todas as pessoas.</p>
+      </div>
+    </section>
+
+    <section class="cartoes-imagem secao-caixa">
+      <article class="cartao-imagem">
+        <img src="assets/img/leitura.svg" alt="Comparação entre uma letra pequena e uma letra ampliada">
+        <h2>Leitura confortável</h2>
+        <p>Textos que podem ser ampliados ajudam cada pessoa a escolher um tamanho mais confortável.</p>
+      </article>
+
+      <article class="cartao-imagem">
+        <img src="assets/img/contraste.svg" alt="Comparação entre contraste baixo e contraste alto">
+        <h2>Informação visível</h2>
+        <p>Contraste suficiente ajuda a distinguir letras, imagens e elementos da página.</p>
+      </article>
+    </section>
+
+    <section class="secao-conteudo secao-caixa">
+      <div class="cabecalho-secao">
+        <p class="rotulo-secao">O QUE É ACESSIBILIDADE DIGITAL?</p>
+        <h2>Projetar com atenção para todas as pessoas.</h2>
+      </div>
+
+      <div class="grade-informacoes">
+        <article class="cartao-info">
+          <h3>Definição</h3>
+          <p>Acessibilidade digital é a prática de criar sites, aplicativos e conteúdos que possam ser usados por pessoas com diferentes capacidades, como baixa visão, deficiência visual, auditiva, motora ou cognitiva.</p>
+        </article>
+
+        <article class="cartao-info">
+          <h3>Objetivo</h3>
+          <p>O objetivo é reduzir barreiras de leitura, navegação e compreensão, permitindo que cada pessoa encontre as informações com autonomia e conforto.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao-conteudo secao-caixa">
+      <div class="cabecalho-secao">
+        <p class="rotulo-secao">COMO TORNAR UMA PÁGINA MAIS ACESSÍVEL?</p>
+        <h2>Pequenos ajustes fazem grande diferença.</h2>
+      </div>
+
+      <ul class="lista-dicas">
+        <li>Usar contraste adequado entre texto e fundo para facilitar a leitura.</li>
+        <li>Manter fontes legíveis, com tamanho ajustável e alinhamento limpo.</li>
+        <li>Garantir foco visível em links, botões e campos de formulário.</li>
+        <li>Escrever textos claros, diretos e com boa estrutura de títulos e parágrafos.</li>
+        <li>Permitir navegação por teclado e evitar conteúdo escondido em interações complexas.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="marca" href="index.html"><span class="marca-simbolo">AF</span><span>Acessibilidade<br>em Foco</span></a>
+    <p>Projeto educativo · Acessibilidade digital na prática</p>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

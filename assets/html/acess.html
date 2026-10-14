@@ -3,43 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Página Principal - Acessibilidade</title>
+  <title>Painel de Acessibilidade</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
-  <a class="link-pular" href="#conteudo">Pular para o conteúdo principal</a>
-
-  <header class="cabecalho">
-    <a href="#" class="marca">
-      <span class="marca-simbolo">A11y</span>
-      <span>Portal<br>Acessível</span>
-    </a>
-    <nav>
-      <a href="#" aria-current="page">Início</a>
-      <a href="#">Recursos</a>
-      <a href="#">Contato</a>
-    </nav>
-    <button class="botao-cabecalho abrir-painel" type="button" aria-haspopup="dialog" aria-controls="accessibility-panel">
-      Painel acessível ↗
-    </button>
-  </header>
-
-  <main class="secao-caixa secao-conteudo" id="conteudo">
-    <section class="cabecalho-secao">
-      <p class="rotulo-secao">ACESSIBILIDADE NA WEB</p>
-      <h2>Ajuste sua experiência de leitura</h2>
-      <p class="texto-intro">
-        Esta página se integra com a aba flutuante de acessibilidade. Ao clicar no botão "Painel acessível", 
-        uma camada interativa é aberta permitindo aumentar a fonte, alterar para alto contraste, ativar uma guia de leitura 
-        que segue o cursor do mouse e utilizar a narração por voz em português.
-      </p>
-    </section>
-  </main>
-
-  <div class="modal-acessibilidade" id="accessibility-panel" hidden aria-hidden="true">
+  <div class="modal-acessibilidade" id="accessibility-panel" aria-hidden="false">
     <div class="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="painel-acessibilidade-titulo">
-      
       <div class="cabecalho-modal">
         <div>
           <p class="rotulo-secao">PAINEL DE ACESSIBILIDADE</p>
@@ -50,7 +19,6 @@
 
       <button class="botao-reset" type="button" data-action="reset">Restaurar padrão</button>
 
-      <!-- Grade com os botões de ação -->
       <div class="grade-ferramentas" aria-label="Recursos de acessibilidade">
         <button class="botao-ferramenta" type="button" data-action="font-up" aria-label="Aumentar tamanho do texto">
           <span class="icone-ferramenta" aria-hidden="true">A+</span>
@@ -94,13 +62,8 @@
           <small>Ouvir em português</small>
         </button>
       </div>
-
     </div>
   </div>
-
-  <footer class="rodape">
-    <p>&copy; 2026 - Portal Acessível</p>
-  </footer>
 
   <script src="../js/script (1).js"></script>
 </body>

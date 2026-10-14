@@ -1,75 +1,15 @@
-function injetarPainelAcessibilidade() {
-  if (document.getElementById("accessibility-panel")) return; // Evita duplicar se já existir
+const paginaPainel = "acess.html";
+const janelaDestino = (window.opener && !window.opener.closed) ? window.opener : window;
+const documentoDestino = janelaDestino.document;
+const corpo = documentoDestino.body;
+const raiz = documentoDestino.documentElement;
 
-  const htmlPainel = `
-    <div class="modal-acessibilidade" id="accessibility-panel" hidden aria-hidden="true">
-      <div class="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="painel-acessibilidade-titulo">
-        <div class="cabecalho-modal">
-          <div>
-            <p class="rotulo-secao">PAINEL DE ACESSIBILIDADE</p>
-            <h2 id="painel-acessibilidade-titulo">Ajuste sua leitura</h2>
-          </div>
-          <button class="fechar-modal" type="button" aria-label="Fechar painel">✕</button>
-        </div>
-
-        <button class="botao-reset" type="button" data-action="reset">Restaurar padrão</button>
-
-        <div class="grade-ferramentas" aria-label="Recursos de acessibilidade">
-          <button class="botao-ferramenta" type="button" data-action="font-up" aria-label="Aumentar tamanho do texto">
-            <span class="icone-ferramenta" aria-hidden="true">A+</span>
-            <span>Aumentar texto</span>
-            <small>Mais espaço para ler</small>
-          </button>
-
-          <button class="botao-ferramenta" type="button" data-action="font-down" aria-label="Diminuir tamanho do texto">
-            <span class="icone-ferramenta" aria-hidden="true">A−</span>
-            <span>Diminuir texto</span>
-            <small>Reduzir a ampliação</small>
-          </button>
-
-          <button class="botao-ferramenta" type="button" data-action="contrast" aria-pressed="false">
-            <span class="icone-ferramenta" aria-hidden="true">◐</span>
-            <span>Alto contraste</span>
-            <small>Separar texto e fundo</small>
-          </button>
-
-          <button class="botao-ferramenta" type="button" data-action="spacing" aria-pressed="false">
-            <span class="icone-ferramenta" aria-hidden="true">↕</span>
-            <span>Espaçar linhas</span>
-            <small>Dar respiro ao texto</small>
-          </button>
-
-          <button class="botao-ferramenta" type="button" data-action="guide" aria-pressed="false">
-            <span class="icone-ferramenta" aria-hidden="true">━</span>
-            <span>Guia de leitura</span>
-            <small>Acompanhar uma linha</small>
-          </button>
-
-          <button class="botao-ferramenta" type="button" data-action="cursor" aria-pressed="false">
-            <span class="icone-ferramenta" aria-hidden="true">➤</span>
-            <span>Cursor ampliado</span>
-            <small>Localizar o ponteiro</small>
-          </button>
-
-          <button class="botao-ferramenta" type="button" data-action="read" aria-pressed="false">
-            <span class="icone-ferramenta" aria-hidden="true">◉</span>
-            <span>Ler página</span>
-            <small>Ouvir em português</small>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  document.body.insertAdjacentHTML("beforeend", htmlPainel);
+function abrirPainelEmNovaPagina() {
+  const urlPainel = new URL(paginaPainel, window.location.href);
+  const popup = window.open(urlPainel.toString(), "PainelAcessibilidade", "width=420,height=720");
+  if (popup) popup.focus();
 }
 
-// Injeta o HTML do painel na página antes de selecionar os elementos
-injetarPainelAcessibilidade();
-
-// 2. O restante do seu código do js.txt continua igual:
-const corpo = document.body;
-const raiz = document.documentElement;
 const modal = document.getElementById("accessibility-panel");
 const botoesAbertura = document.querySelectorAll(".abrir-painel");
 const botaoFechar = document.querySelector(".fechar-modal");
@@ -78,13 +18,13 @@ let ultimoBotaoAtivador = null;
 let leituraAtiva = false;
 
 const guia = (() => {
-  const existente = document.querySelector(".guia-leitura");
+  const existente = documentoDestino.querySelector(".guia-leitura");
   if (existente) return existente;
 
-  const el = document.createElement("div");
+  const el = documentoDestino.createElement("div");
   el.className = "guia-leitura";
   el.setAttribute("aria-hidden", "true");
-  document.body.insertBefore(el, document.body.firstChild);
+  documentoDestino.body.insertBefore(el, documentoDestino.body.firstChild);
   return el;
 })();
 
@@ -130,19 +70,22 @@ function alternarAjuste(classe, botao) {
 }
 
 function obterVozPortuguesa() {
-  const voces = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const synth = janelaDestino.speechSynthesis;
+  const voces = synth ? synth.getVoices() : [];
   return voces.find((voz) => voz.lang && (voz.lang.toLowerCase().startsWith("pt") || voz.lang.toLowerCase().startsWith("pt-"))) || null;
 }
 
 function alternarLeitura(botao) {
-  if (!("speechSynthesis" in window)) return;
+  const synth = janelaDestino.speechSynthesis;
+  if (!("speechSynthesis" in janelaDestino)) return;
 
-  const conteudo = document.querySelector("#conteudo") || document.body;
+  const documentoLeitura = janelaDestino.document;
+  const conteudo = documentoLeitura.querySelector("#conteudo") || documentoLeitura.body;
   const texto = conteudo.innerText.trim();
   if (!texto) return;
 
   if (leituraAtiva) {
-    window.speechSynthesis.cancel();
+    synth.cancel();
     leituraAtiva = false;
     botao.setAttribute("aria-pressed", "false");
     return;
@@ -156,14 +99,34 @@ function alternarLeitura(botao) {
   const voz = obterVozPortuguesa();
   if (voz) leituraUtterance.voice = voz;
 
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(leituraUtterance);
+  synth.cancel();
+  synth.speak(leituraUtterance);
   leituraAtiva = true;
   botao.setAttribute("aria-pressed", "true");
 }
 
-botoesAbertura.forEach((botao) => botao.addEventListener("click", abrirPainel));
-if (botaoFechar) botaoFechar.addEventListener("click", fecharPainel);
+botoesAbertura.forEach((botao) => {
+  botao.addEventListener("click", () => {
+    const urlAtual = window.location.pathname.toLowerCase();
+    const estaNaPaginaPainel = urlAtual.endsWith("/acess.html") || urlAtual.endsWith("acess.html");
+
+    if (estaNaPaginaPainel) {
+      abrirPainel();
+      return;
+    }
+
+    abrirPainelEmNovaPagina();
+  });
+});
+if (botaoFechar) {
+  botaoFechar.addEventListener("click", () => {
+    if (window.opener && !window.opener.closed) {
+      window.close();
+      return;
+    }
+    fecharPainel();
+  });
+}
 
 if (modal) {
   modal.addEventListener("click", (evento) => {

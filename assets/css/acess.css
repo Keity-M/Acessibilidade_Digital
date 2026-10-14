@@ -1,0 +1,112 @@
+.modal-acessibilidade {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 0;
+  background: #162431;
+  pointer-events: auto;
+}
+
+.modal-acessibilidade[hidden] {
+  display: none;
+}
+
+.painel-acessibilidade {
+  width: 100%;
+  min-height: 100vh;
+  max-height: none;
+  overflow: auto;
+  padding: 28px 26px 24px;
+  border: none;
+  border-radius: 0;
+  background: #1d2b3a;
+  color: #fff;
+  box-shadow: none;
+  pointer-events: auto;
+}
+
+.cabecalho-modal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.cabecalho-modal h2 {
+  margin: 0;
+  font-size: 38px;
+}
+
+.fechar-modal {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #f7c94c;
+  color: #1d2b3a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.botao-reset {
+  padding: 10px 16px;
+  border: 2px solid #f7c94c;
+  border-radius: 25px;
+  background: #27384a;
+  color: #fff;
+  font-weight: 800;
+}
+
+.grade-ferramentas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid #4d5d72;
+  border-left: 1px solid #4d5d72;
+}
+
+.botao-ferramenta {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 6px;
+  min-height: 142px;
+  padding: 18px;
+  border: 0;
+  border-right: 1px solid #4d5d72;
+  border-bottom: 1px solid #4d5d72;
+  background: #243447;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.botao-ferramenta[aria-pressed="true"] {
+  background: #f7c94c;
+  color: #1d2b3a;
+  box-shadow: inset 0 -5px 0 #1d2b3a;
+}
+
+.icone-ferramenta {
+  align-self: end;
+  color: #f7c94c;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.botao-ferramenta[aria-pressed="true"] .icone-ferramenta {
+  color: #1d2b3a;
+}
+
+.botao-ferramenta > span:nth-child(2) {
+  font-size: calc(17px * var(--text-scale));
+  font-weight: 800;
+}
+
+.botao-ferramenta small {
+  color: #e2f0ef;
+  font-size: calc(13px * var(--text-scale));
+}

@@ -1,0 +1,74 @@
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  gap: 85px;
+  padding: 90px 0;
+}
+
+.contato h2 {
+  font-size: calc(48px * var(--text-scale));
+}
+
+.texto-contato > p:not(.rotulo-secao) {
+  color: var(--muted);
+  font-size: calc(18px * var(--text-scale));
+}
+
+.formulario-contato {
+  display: grid;
+  gap: 10px;
+}
+
+.formulario-contato label {
+  margin-top: 7px;
+  font-weight: 800;
+}
+
+.formulario-contato input,
+.formulario-contato textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #8b9aa5;
+  border-radius: 7px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.formulario-contato textarea {
+  resize: vertical;
+}
+
+.formulario-contato .botao {
+  justify-self: start;
+  margin-top: 10px;
+}
+
+.dica-formulario {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--text-scale));
+}
+
+.mensagem-formulario {
+  padding: 12px;
+  border-left: 5px solid;
+}
+
+.mensagem-formulario.success {
+  border-color: #28794e;
+  background: #d8f2df;
+}
+
+.mensagem-formulario.error {
+  border-color: #a53d35;
+  background: #ffe1dc;
+}
+
+.rodape p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rodape > a:last-child {
+  font-weight: 800;
+}

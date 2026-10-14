@@ -1,0 +1,164 @@
+.hero-pagina {
+  display: grid;
+  grid-template-columns: 560px 520px;
+  align-items: center;
+  gap: 50px;
+  min-height: 570px;
+  padding: 60px 75px;
+}
+
+.hero-inicio,
+.hero-recursos {
+  background: #ffd96a;
+}
+
+.hero-sobre,
+.hero-contato {
+  background: #ffc8b7;
+}
+
+.hero-barreiras {
+  background: #bfeaf3;
+}
+
+.texto-hero {
+  width: 560px;
+}
+
+.destaque,
+.rotulo-secao {
+  margin: 0 0 18px;
+  color: #375870;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  margin-bottom: 22px;
+  font-size: calc(70px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1.04;
+}
+
+.texto-hero > p:not(.destaque) {
+  width: 510px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: calc(19px * var(--text-scale));
+}
+
+.hero-pagina > img {
+  width: 520px;
+  height: 360px;
+  object-fit: contain;
+}
+
+.secao-caixa {
+  width: 1120px;
+  margin: 0 auto;
+}
+
+.intro-inicio,
+.contato-inicio {
+  display: grid;
+  align-items: center;
+  gap: 70px;
+  padding: 55px 100px;
+}
+
+.intro-inicio {
+  grid-template-columns: 1fr 1fr;
+  padding-top: 90px;
+  padding-bottom: 55px;
+}
+
+.contato-inicio {
+  grid-template-columns: 520px 1fr;
+  background: #c8eadd;
+}
+
+.cabecalho-secao h2,
+.intro-inicio h2,
+.contato-inicio h2,
+.secao-conteudo h2,
+.cartao-imagem h2,
+.cartao-barreira h2,
+.contato h2 {
+  margin-bottom: 18px;
+  font-size: calc(46px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.texto-intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(19px * var(--text-scale));
+}
+
+.cartoes-inicio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 20px 0 90px;
+}
+
+.cartao-inicio {
+  display: block;
+  min-height: 420px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cartao-amarelo {
+  background: #fff0b8;
+}
+
+.cartao-azul {
+  background: #d4f0f4;
+}
+
+.cartao-coral {
+  background: #ffddd5;
+}
+
+.cartao-inicio img {
+  width: 100%;
+  height: 190px;
+  margin-bottom: 20px;
+  object-fit: contain;
+}
+
+.cartao-inicio span {
+  color: #375870;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cartao-inicio h2 {
+  margin: 10px 0;
+  font-size: calc(28px * var(--text-scale));
+}
+
+.cartao-inicio p {
+  margin: 0;
+  color: var(--muted);
+}

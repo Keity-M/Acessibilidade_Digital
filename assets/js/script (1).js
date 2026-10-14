@@ -65,8 +65,13 @@ function diminuirTexto() {
 }
 
 function alternarAjuste(classe, botao) {
-  corpo.classList.toggle(classe);
-  botao.setAttribute("aria-pressed", String(corpo.classList.contains(classe)));
+  const ativado = corpo.classList.toggle(classe);
+
+  if (document.body && document.body !== corpo) {
+    document.body.classList.toggle(classe, ativado);
+  }
+
+  botao.setAttribute("aria-pressed", String(ativado));
 }
 
 function obterVozPortuguesa() {
@@ -150,6 +155,7 @@ document.querySelectorAll("[data-action]").forEach((botao) => {
     "font-down": () => diminuirTexto(),
     contrast: () => alternarAjuste("alto-contraste", botao),
     spacing: () => alternarAjuste("texto-espacado", botao),
+    "letter-spacing": () => alternarAjuste("letras-espacadas", botao),
     guide: () => alternarAjuste("guia-ativo", botao),
     cursor: () => alternarAjuste("cursor-grande", botao),
     read: () => alternarLeitura(botao),

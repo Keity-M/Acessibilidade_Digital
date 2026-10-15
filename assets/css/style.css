@@ -744,9 +744,22 @@ body.texto-espacado p {
   margin-bottom: 1.5em;
 }
 
-body.letras-espacadas,
-body.letras-espacadas * {
-  letter-spacing: 0.08em !important;
+body.links-destacados a {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  background-color: #ffe36e;
+  color: #1d2b3a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid #1d2b3a;
+  outline-offset: 3px;
+  background-color: #ffe36e;
+  color: #1d2b3a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 body.cursor-grande,

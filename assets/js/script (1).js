@@ -16,6 +16,7 @@ const botaoFechar = document.querySelector(".fechar-modal");
 let tamanhoFonte = 100;
 let ultimoBotaoAtivador = null;
 let leituraAtiva = false;
+let tamanhoGrande = false;
 
 const guia = (() => {
   const existente = documentoDestino.querySelector(".guia-leitura");
@@ -51,6 +52,9 @@ function fecharPainel() {
 }
 
 function aumentarTexto() {
+  corpo.classList.add("texto-grande");
+  tamanhoGrande = true;
+
   if (tamanhoFonte < 150) {
     tamanhoFonte += 10;
     raiz.style.setProperty("--text-scale", tamanhoFonte / 100);
@@ -58,10 +62,23 @@ function aumentarTexto() {
 }
 
 function diminuirTexto() {
+  tamanhoGrande = false;
+  corpo.classList.remove("texto-grande");
+
   if (tamanhoFonte > 90) {
     tamanhoFonte -= 10;
     raiz.style.setProperty("--text-scale", tamanhoFonte / 100);
   }
+}
+
+function altoContraste(botao) {
+  const ativado = corpo.classList.toggle("alto-contraste");
+
+  if (document.body && document.body !== corpo) {
+    document.body.classList.toggle("alto-contraste", ativado);
+  }
+
+  if (botao) botao.setAttribute("aria-pressed", String(ativado));
 }
 
 function alternarAjuste(classe, botao) {
@@ -153,14 +170,15 @@ document.querySelectorAll("[data-action]").forEach((botao) => {
   const mapaAcoes = {
     "font-up": () => aumentarTexto(),
     "font-down": () => diminuirTexto(),
-    contrast: () => alternarAjuste("alto-contraste", botao),
+    contrast: () => altoContraste(botao),
     spacing: () => alternarAjuste("texto-espacado", botao),
     "highlight-links": () => alternarAjuste("links-destacados", botao),
     guide: () => alternarAjuste("guia-ativo", botao),
     cursor: () => alternarAjuste("cursor-grande", botao),
     read: () => alternarLeitura(botao),
     reset: () => {
-      corpo.className = "";
+      corpo.classList.remove("alto-contraste", "texto-espacado", "links-destacados", "guia-ativo", "cursor-grande");
+      document.body.classList.remove("alto-contraste", "texto-espacado", "links-destacados", "guia-ativo", "cursor-grande");
       tamanhoFonte = 100;
       raiz.style.setProperty("--text-scale", 1);
       if (guia) guia.style.top = "";

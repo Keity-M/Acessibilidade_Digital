@@ -21,7 +21,9 @@
 
 body {
   margin: 0;
-  min-width: 1280px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   color: var(--ink);
   background: var(--paper);
   font-size: calc(16px * var(--text-scale));
@@ -80,6 +82,38 @@ body.modal-aberto {
   justify-content: space-between;
   gap: 30px;
   padding: 14px 70px;
+}
+
+@media (max-width: 980px) {
+  .cabecalho,
+  .rodape {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .cabecalho nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero-pagina,
+  .intro-inicio,
+  .contato-inicio {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-pagina {
+    min-height: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .intro-inicio,
+  .contato-inicio {
+    padding: 40px 20px;
+  }
 }
 
 .cabecalho {
@@ -167,11 +201,12 @@ body.modal-aberto {
 /* ===== PÁGINAS DE CONTEÚDO ===== */
 .hero-pagina {
   display: grid;
-  grid-template-columns: 560px 520px;
+  grid-template-columns: minmax(0, 560px) minmax(260px, 520px);
   align-items: center;
+  justify-content: center;
   gap: 50px;
   min-height: 570px;
-  padding: 60px 75px;
+  padding: 60px clamp(20px, 6vw, 75px);
 }
 
 .hero-inicio,
@@ -189,7 +224,7 @@ body.modal-aberto {
 }
 
 .texto-hero {
-  width: 560px;
+  width: min(100%, 560px);
 }
 
 .destaque,
@@ -223,21 +258,23 @@ h1 {
 }
 
 .texto-hero > p:not(.destaque) {
-  width: 510px;
+  width: min(100%, 510px);
   margin-bottom: 26px;
   color: var(--muted);
   font-size: calc(19px * var(--text-scale));
 }
 
 .hero-pagina > img {
-  width: 520px;
-  height: 360px;
+  width: min(100%, 520px);
+  height: auto;
+  max-height: 360px;
   object-fit: contain;
 }
 
 .secao-caixa {
-  width: 1120px;
+  width: min(100%, 1120px);
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .intro-inicio,
@@ -255,7 +292,7 @@ h1 {
 }
 
 .contato-inicio {
-  grid-template-columns: 520px 1fr;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
   background: #c8eadd;
 }
 
@@ -454,8 +491,9 @@ h1 {
 }
 
 .cartao-barreira img {
-  width: 480px;
-  height: 210px;
+  width: min(100%, 480px);
+  height: auto;
+  max-height: 210px;
   object-fit: contain;
 }
 

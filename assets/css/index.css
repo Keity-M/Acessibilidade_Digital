@@ -1,10 +1,11 @@
 .hero-pagina {
   display: grid;
-  grid-template-columns: 560px 520px;
+  grid-template-columns: minmax(0, 560px) minmax(260px, 520px);
   align-items: center;
+  justify-content: center;
   gap: 50px;
   min-height: 570px;
-  padding: 60px 75px;
+  padding: 60px clamp(20px, 6vw, 75px);
 }
 
 .hero-inicio,
@@ -22,7 +23,7 @@
 }
 
 .texto-hero {
-  width: 560px;
+  width: min(100%, 560px);
 }
 
 .destaque,
@@ -56,21 +57,23 @@ h1 {
 }
 
 .texto-hero > p:not(.destaque) {
-  width: 510px;
+  width: min(100%, 510px);
   margin-bottom: 26px;
   color: var(--muted);
   font-size: calc(19px * var(--text-scale));
 }
 
 .hero-pagina > img {
-  width: 520px;
-  height: 360px;
+  width: min(100%, 520px);
+  height: auto;
+  max-height: 360px;
   object-fit: contain;
 }
 
 .secao-caixa {
-  width: 1120px;
+  width: min(100%, 1120px);
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .intro-inicio,

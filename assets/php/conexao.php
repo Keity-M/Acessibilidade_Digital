@@ -1,37 +1,31 @@
 <?php
-// Arquivo principal de conexão com o banco de dados.
-$servidor = "localhost";
-$usuario = "root";
-$senha = "";
+// Arquivo principal de conexão com o PostgreSQL
+$host  = "localhost";
+$porta = "5432"; // Porta padrão do PostgreSQL
 $banco = "acessibilidade_web";
+$usuario = "postgres"; // Altere para o seu usuário do PostgreSQL
+$senha   = "sua_senha"; // Altere para a sua senha do PostgreSQL
 
-$conexao = mysqli_connect($servidor, $usuario, $senha);
+$dsn = "pgsql:host={$host};port={$porta};dbname={$banco};";
 
-if (!$conexao) {
-    die("Erro ao conectar com o MySQL: " . mysqli_connect_error());
-}
+try {
+    $conexao = new PDO($dsn, $usuario, $senha, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ]);
 
-$sqlBanco = "CREATE DATABASE IF NOT EXISTS `" . mysqli_real_escape_string($conexao, $banco) . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
-if (!mysqli_query($conexao, $sqlBanco)) {
-    die("Erro ao criar o banco de dados: " . mysqli_error($conexao));
-}
+    // Garante a criação da tabela no PostgreSQL caso ela ainda não exista
+    $sqlTabela = "CREATE TABLE IF NOT EXISTS mensagens (
+        id SERIAL PRIMARY KEY,
+        nome VARCHAR(100) NOT NULL,
+        email VARCHAR(150) NOT NULL,
+        mensagem TEXT NOT NULL,
+        criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );";
 
-$conexao = mysqli_connect($servidor, $usuario, $senha, $banco);
-if (!$conexao) {
-    die("Erro ao conectar com o banco de dados: " . mysqli_connect_error());
-}
+    $conexao->exec($sqlTabela);
 
-mysqli_set_charset($conexao, "utf8mb4");
-
-$sqlTabela = "CREATE TABLE IF NOT EXISTS mensagens (
-    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    nome VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    mensagem TEXT NOT NULL,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
-
-if (!mysqli_query($conexao, $sqlTabela)) {
-    die("Erro ao criar a tabela de mensagens: " . mysqli_error($conexao));
+} catch (PDOException $e) {
+    die("Erro ao conectar ou preparar o banco de dados: " . $e->getMessage());
 }

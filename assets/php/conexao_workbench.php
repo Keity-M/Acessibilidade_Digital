@@ -1,12 +1,11 @@
 <?php
-// Arquivo principal de conexão com o PostgreSQL
-$host  = "localhost";
-$porta = "5432"; // Porta padrão do PostgreSQL
-$banco = "acessibilidade_web";
-$usuario = "postgres"; // Altere para o seu usuário do PostgreSQL
-$senha   = "sua_senha"; // Altere para a sua senha do PostgreSQL
+$host    = "localhost";
+$porta   = "3306";
+$banco   = "acessibilidade_web";
+$usuario = "root";
+$senha   = "sua_senha";
 
-$dsn = "pgsql:host={$host};port={$porta};dbname={$banco};";
+$dsn = "mysql:host={$host};port={$porta};dbname={$banco};charset=utf8mb4";
 
 try {
     $conexao = new PDO($dsn, $usuario, $senha, [
@@ -15,16 +14,17 @@ try {
         PDO::ATTR_EMULATE_PREPARES   => false,
     ]);
 
-    // Garante a criação da tabela no PostgreSQL caso ela ainda não exista
     $sqlTabela = "CREATE TABLE IF NOT EXISTS mensagens (
-        id SERIAL PRIMARY KEY,
+        id INT AUTO_INCREMENT PRIMARY KEY,
         nome VARCHAR(100) NOT NULL,
         email VARCHAR(150) NOT NULL,
         mensagem TEXT NOT NULL,
         criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-    );";
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
     $conexao->exec($sqlTabela);
+
+    echo " Conexão realizada com sucesso e tabela verificada!";
 
 } catch (PDOException $e) {
     die("Erro ao conectar ou preparar o banco de dados: " . $e->getMessage());

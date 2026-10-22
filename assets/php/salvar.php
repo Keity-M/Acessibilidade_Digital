@@ -10,7 +10,6 @@ $nome     = trim($_POST["nome"] ?? "");
 $email    = trim($_POST["email"] ?? "");
 $mensagem = trim($_POST["mensagem"] ?? "");
 
-// Validação dos campos
 if ($nome === "" || !filter_var($email, FILTER_VALIDATE_EMAIL) || $mensagem === "") {
     header("Location: ../html/contato (1).html?erro=1#formulario");
     exit;
@@ -36,7 +35,6 @@ try {
         exit;
     }
 } catch (PDOException $e) {
-    // Em produção, você pode logar $e->getMessage() em um arquivo de log
     header("Location: ../html/contato (1).html?erro=1#formulario");
     exit;
 }

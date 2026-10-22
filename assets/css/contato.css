@@ -1,8 +1,23 @@
+.hero-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(260px, 520px);
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+}
+
+.hero-pagina > img {
+  justify-self: center;
+  width: min(100%, 520px);
+  max-height: 360px;
+}
+
 .contato {
   display: grid;
-  grid-template-columns: 1fr 430px;
-  gap: 85px;
-  padding: 90px 0;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+  gap: 70px;
+  padding: 72px 0 90px;
+  align-items: start;
 }
 
 .contato h2 {
@@ -17,6 +32,11 @@
 .formulario-contato {
   display: grid;
   gap: 10px;
+  padding: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(29, 43, 58, 0.06);
 }
 
 .formulario-contato label {
@@ -27,15 +47,24 @@
 .formulario-contato input,
 .formulario-contato textarea {
   width: 100%;
-  padding: 12px;
+  padding: 12px 14px;
   border: 2px solid #8b9aa5;
-  border-radius: 7px;
+  border-radius: 10px;
   color: var(--ink);
   background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario-contato input:focus,
+.formulario-contato textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(29, 93, 116, 0.14);
+  outline: none;
 }
 
 .formulario-contato textarea {
   resize: vertical;
+  min-height: 130px;
 }
 
 .formulario-contato .botao {
@@ -52,6 +81,7 @@
 .mensagem-formulario {
   padding: 12px;
   border-left: 5px solid;
+  border-radius: 8px;
 }
 
 .mensagem-formulario.success {
@@ -71,4 +101,31 @@
 
 .rodape > a:last-child {
   font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .hero-pagina {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .hero-pagina > img {
+    width: min(100%, 420px);
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contato {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 50px;
+  }
+
+  .formulario-contato {
+    padding: 18px;
+  }
 }

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato | Acessibilidade em Foco</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="../css/contato.css">
+  <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <a class="marca" href="../html/index.html"><span class="marca-simbolo">AF</span><span>Acessibilidade<br>em Foco</span></a>
+
+    <nav aria-label="Navegação principal">
+      <a href="../html/sobre.html">Sobre</a>
+      <a href="../html/barreiras.html">Barreiras</a>
+      <a href="../html/recursos.html">Recursos</a>
+      <a href="../html/contato.html" aria-current="page">Contato</a>
+    </nav>
+
+    <button class="botao-cabecalho abrir-painel" type="button" aria-haspopup="dialog" aria-controls="accessibility-panel">Painel acessível ↗</button>
+  </header>
+
+  <div class="modal-acessibilidade" id="accessibility-panel" hidden aria-hidden="true">
+    <div class="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="painel-acessibilidade-titulo">
+      <div class="cabecalho-modal">
+        <div>
+          <p class="rotulo-secao">PAINEL DE ACESSIBILIDADE</p>
+          <h2 id="painel-acessibilidade-titulo">Ajuste sua leitura</h2>
+        </div>
+        <button class="fechar-modal" type="button" aria-label="Fechar painel">✕</button>
+      </div>
+
+      <button class="botao-reset" type="button" data-action="reset">Restaurar padrão</button>
+
+      <div class="grade-ferramentas" aria-label="Recursos de acessibilidade">
+        <button class="botao-ferramenta" type="button" data-action="font-up" aria-label="Aumentar tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A+</span>
+          <span>Aumentar texto</span>
+          <small>Mais espaço para ler</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="font-down" aria-label="Diminuir tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A−</span>
+          <span>Diminuir texto</span>
+          <small>Reduzir a ampliação</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="contrast" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◐</span>
+          <span>Alto contraste</span>
+          <small>Separar texto e fundo</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="spacing" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">↕</span>
+          <span>Espaçar linhas</span>
+          <small>Dar respiro ao texto</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="guide" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">━</span>
+          <span>Guia de leitura</span>
+          <small>Acompanhar uma linha</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="cursor" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">➤</span>
+          <span>Cursor ampliado</span>
+          <small>Localizar o ponteiro</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="read" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◉</span>
+          <span>Ler página</span>
+          <small>Ouvir em português</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero-pagina hero-contato">
+      <div class="texto-hero">
+        <p class="destaque">04 / CONVERSAR</p>
+        <h1>Sua experiência também ensina.</h1>
+        <p>Conte o que tornou um site mais fácil ou mais difícil de usar, e o que ajuda você a navegar com mais conforto.</p>
+      </div>
+
+      <img src="../img/pessoa-visao (1).svg" alt="Pessoa usando um computador com texto ampliado">
+    </section>
+
+    <section class="contato secao-caixa" id="formulario">
+      <div class="texto-contato">
+        <p class="rotulo-secao">ENVIE UMA MENSAGEM</p>
+        <h2>O que funciona para você?</h2>
+        <p>Compartilhe experiências que tornaram a leitura mais fácil, mais confortável ou mais difícil em um site.</p>
+      </div>
+
+      <form class="formulario-contato" method="post" action="salvar.php">
+        <p class="mensagem-formulario" id="form-message" role="status" hidden></p>
+
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" maxlength="100" required>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" maxlength="2000" required></textarea>
+
+        <button class="botao botao-escuro" type="submit">Enviar mensagem</button>
+        <p class="dica-formulario">Os campos são obrigatórios. Seus dados não são exibidos publicamente.</p>
+      </form>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const parametros = new URLSearchParams(window.location.search);
+          const mensagem = document.getElementById("form-message");
+
+          if (!mensagem) return;
+
+          if (parametros.get("sucesso") === "1") {
+            mensagem.textContent = "Mensagem enviada com sucesso!";
+            mensagem.hidden = false;
+            mensagem.style.color = "#9ae6b4";
+          }
+
+          if (parametros.get("erro") === "1") {
+            mensagem.textContent = "Não foi possível enviar a mensagem. Verifique os dados e tente novamente.";
+            mensagem.hidden = false;
+            mensagem.style.color = "#fca5a5";
+          }
+        });
+      </script>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="marca" href="../html/index.html"><span class="marca-simbolo">AF</span><span>Acessibilidade<br>em Foco</span></a>
+    <p>Projeto educativo · Acessibilidade digital na prática</p>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

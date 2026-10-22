@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda sobre acessibilidade digital para pessoas com baixa visão e experimente recursos de apoio.">
+  <title>Acessibilidade em Foco | Baixa visão</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="cabecalho">
+    <a class="marca" href="../html/index.html" aria-label="Acessibilidade em Foco, início">
+      <span class="marca-simbolo" aria-hidden="true">AF</span>
+      <span>Acessibilidade<br>em Foco</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="../html/sobre.html">Sobre</a>
+      <a href="../html/barreiras.html">Barreiras</a>
+      <a href="../html/recursos.html">Recursos</a>
+      <a href="../html/contato.html">Contato</a>
+    </nav>
+    <button class="botao-cabecalho abrir-painel" type="button" aria-haspopup="dialog" aria-controls="accessibility-panel">Painel acessível <span aria-hidden="true">↘</span></button>
+  </header>
+
+  <div class="modal-acessibilidade" id="accessibility-panel" hidden aria-hidden="true">
+    <div class="painel-acessibilidade" role="dialog" aria-modal="true" aria-labelledby="painel-acessibilidade-titulo">
+      <div class="cabecalho-modal">
+        <div>
+          <p class="rotulo-secao">PAINEL DE ACESSIBILIDADE</p>
+          <h2 id="painel-acessibilidade-titulo">Ajuste sua leitura</h2>
+        </div>
+        <button class="fechar-modal" type="button" aria-label="Fechar painel">✕</button>
+      </div>
+
+      <button class="botao-reset" type="button" data-action="reset">Restaurar padrão</button>
+
+      <div class="grade-ferramentas" aria-label="Recursos de acessibilidade">
+        <button class="botao-ferramenta" type="button" data-action="font-up" aria-label="Aumentar tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A+</span>
+          <span>Aumentar texto</span>
+          <small>Mais espaço para ler</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="font-down" aria-label="Diminuir tamanho do texto">
+          <span class="icone-ferramenta" aria-hidden="true">A−</span>
+          <span>Diminuir texto</span>
+          <small>Reduzir a ampliação</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="contrast" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◐</span>
+          <span>Alto contraste</span>
+          <small>Separar texto e fundo</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="spacing" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">↕</span>
+          <span>Espaçar linhas</span>
+          <small>Dar respiro ao texto</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="guide" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">━</span>
+          <span>Guia de leitura</span>
+          <small>Acompanhar uma linha</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="cursor" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">➤</span>
+          <span>Cursor ampliado</span>
+          <small>Localizar o ponteiro</small>
+        </button>
+
+        <button class="botao-ferramenta" type="button" data-action="read" aria-pressed="false">
+          <span class="icone-ferramenta" aria-hidden="true">◉</span>
+          <span>Ler página</span>
+          <small>Ouvir em português</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero-pagina hero-inicio">
+      <div class="texto-hero">
+        <p class="destaque">ACESSIBILIDADE DIGITAL NA PRÁTICA</p>
+        <h1>A web também precisa dar para ver.</h1>
+        <p>Conheça barreiras que podem aparecer em um site e descubra recursos que ajudam cada pessoa a ajustar a leitura.</p>
+        <a class="botao botao-escuro" href="sobre.html">Começar por aqui →</a>
+      </div>
+
+      <img src="../img/visao-acessibilidade (1).svg" alt="Tela com letras grandes e contraste visível para apoiar a leitura">
+    </section>
+
+    <section class="intro-inicio secao-caixa">
+      <div class="cabecalho-secao">
+        <p class="rotulo-secao">UM SITE PARA MAIS PESSOAS</p>
+        <h2>Acessibilidade é abrir caminhos.</h2>
+      </div>
+
+      <p class="texto-intro">Baixa visão pode afetar cada pessoa de um jeito. Uma experiência acessível oferece escolhas de tamanho, contraste e navegação, sem esconder informações.</p>
+    </section>
+
+    <section class="cartoes-inicio secao-caixa" aria-label="Conheça as páginas do site">
+      <a class="cartao-inicio cartao-amarelo" href="sobre.html">
+        <img src="../img/pessoa-visao (1).svg" alt="Pessoa usando uma lupa para ler uma tela">
+        <span>01 / SOBRE</span>
+        <h2>Conheça o perfil</h2>
+        <p>Entenda como a baixa visão pode afetar o uso da web.</p>
+      </a>
+
+      <a class="cartao-inicio cartao-azul" href="barreiras.html">
+        <img src="../img/teclado-foco.svg" alt="Tecla Tab indicando um botão destacado">
+        <span>02 / BARREIRAS</span>
+        <h2>Perceba obstáculos</h2>
+        <p>Veja exemplos de texto, contraste e navegação.</p>
+      </a>
+
+      <a class="cartao-inicio cartao-coral" href="recursos.html">
+        <img src="../img/guia-leitura (1).svg" alt="Faixa colorida destaca uma linha de texto">
+        <span>03 / RECURSOS</span>
+        <h2>Experimente ajustes</h2>
+        <p>Teste os oito recursos do painel de acessibilidade.</p>
+      </a>
+    </section>
+
+    <section class="contato-inicio">
+      <img src="../img/banco-dados (1).svg" alt="Formulário enviando informações para uma tabela">
+
+      <div>
+        <p class="rotulo-secao">SUA EXPERIÊNCIA IMPORTA</p>
+        <h2>Conte o que ajuda você.</h2>
+        <a class="botao botao-escuro" href="../html/contato.html">Ir para o formulário →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <a class="marca" href="../html/index.html"><span class="marca-simbolo" aria-hidden="true">AF</span><span>Acessibilidade<br>em Foco</span></a>
+    <p>Projeto educativo · Acessibilidade digital na prática</p>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </footer>
+</body>
+</html>

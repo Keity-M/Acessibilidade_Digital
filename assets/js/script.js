@@ -72,10 +72,10 @@ function diminuirTexto() {
 }
 
 function altoContraste(botao) {
-  const ativado = corpo.classList.toggle("alto-contraste");
+  const ativado = corpo.classList.toggle("contraste");
 
   if (document.body && document.body !== corpo) {
-    document.body.classList.toggle("alto-contraste", ativado);
+    document.body.classList.toggle("contraste", ativado);
   }
 
   if (botao) botao.setAttribute("aria-pressed", String(ativado));
@@ -177,8 +177,8 @@ document.querySelectorAll("[data-action]").forEach((botao) => {
     cursor: () => alternarAjuste("cursor-grande", botao),
     read: () => alternarLeitura(botao),
     reset: () => {
-      corpo.classList.remove("alto-contraste", "texto-espacado", "links-destacados", "guia-ativo", "cursor-grande");
-      document.body.classList.remove("alto-contraste", "texto-espacado", "links-destacados", "guia-ativo", "cursor-grande");
+      corpo.classList.remove("contraste", "texto-espacado", "links-destacados", "guia-ativo", "cursor-grande");
+      document.body.classList.remove("contraste", "texto-espacado", "links-destacados", "guia-ativo", "cursor-grande");
       tamanhoFonte = 100;
       raiz.style.setProperty("--text-scale", 1);
       if (guia) guia.style.top = "";

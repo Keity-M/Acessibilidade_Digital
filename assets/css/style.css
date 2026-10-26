@@ -213,7 +213,7 @@ body.guia-ativo .guia-leitura {
   display: block;
 }
 
-body.alto-contraste {
+body.contraste {
   --ink: #fff;
   --muted: #f5f5f5;
   --paper: #000;
@@ -224,51 +224,51 @@ body.alto-contraste {
   color: #fff;
 }
 
-body.alto-contraste .link-pular {
+body.contraste .link-pular {
   background: #fff;
   color: #000;
   border-color: #fff;
 }
 
-body.alto-contraste .cabecalho,
-body.alto-contraste .rodape,
-body.alto-contraste .hero-pagina,
-body.alto-contraste .cartao-inicio,
-body.alto-contraste .cartao-barreira,
-body.alto-contraste .cartao-imagem,
-body.alto-contraste .cartao-info,
-body.alto-contraste .cartao-recurso,
-body.alto-contraste .cartao-comparacao,
-body.alto-contraste .painel-acessibilidade,
-body.alto-contraste .botao-ferramenta,
-body.alto-contraste .botao,
-body.alto-contraste .formulario-contato input,
-body.alto-contraste .formulario-contato textarea {
+body.contraste .cabecalho,
+body.contraste .rodape,
+body.contraste .hero-pagina,
+body.contraste .cartao-inicio,
+body.contraste .cartao-barreira,
+body.contraste .cartao-imagem,
+body.contraste .cartao-info,
+body.contraste .cartao-recurso,
+body.contraste .cartao-comparacao,
+body.contraste .painel-acessibilidade,
+body.contraste .botao-ferramenta,
+body.contraste .botao,
+body.contraste .formulario-contato input,
+body.contraste .formulario-contato textarea {
   background: #000;
   color: #fff;
   border-color: #fff;
 }
 
-body.alto-contraste .botao,
-body.alto-contraste .botao-escuro,
-body.alto-contraste .botao-cabecalho,
-body.alto-contraste .botao-reset,
-body.alto-contraste .fechar-modal {
+body.contraste .botao,
+body.contraste .botao-escuro,
+body.contraste .botao-cabecalho,
+body.contraste .botao-reset,
+body.contraste .fechar-modal {
   background: #ffe600;
   color: #000;
   border-color: #ffe600;
 }
 
-body.alto-contraste .botao-ferramenta[aria-pressed="true"] {
+body.contraste .botao-ferramenta[aria-pressed="true"] {
   background: #ffe600;
   color: #000;
 }
 
-body.alto-contraste .icone-ferramenta {
+body.contraste .icone-ferramenta {
   color: #ffe600;
 }
 
-body.alto-contraste .botao-ferramenta[aria-pressed="true"] .icone-ferramenta {
+body.contraste .botao-ferramenta[aria-pressed="true"] .icone-ferramenta {
   color: #000;
 }
 
@@ -302,5 +302,4 @@ body.cursor-grande,
 body.cursor-grande * {
   cursor: url("../img/cursor%20(1).svg") 4 4, auto !important;
 }
-
 

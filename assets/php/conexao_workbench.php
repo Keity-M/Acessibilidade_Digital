@@ -3,7 +3,7 @@ $host    = "localhost";
 $porta   = "3306";
 $banco   = "acessibilidade_web";
 $usuario = "root";
-$senha   = "sua_senha";
+$senha   = "";
 
 $dsn = "mysql:host={$host};port={$porta};dbname={$banco};charset=utf8mb4";
 
